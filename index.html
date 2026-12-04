@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Little Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 顶部导航栏 -->
+    <header class="top-bar">
+        <div class="site-logo">✦ My Little Universe</div>
+
+        <nav class="navigation">
+    <a href="#about">About</a>
+    <a href="#blog">Blog</a>
+    <a href="#favorites">Favorites</a>
+    <a href="#gallery">Gallery</a>
+</nav>
+    </header>
+
+    <!-- 网站主要内容 -->
+    <main>
+
+        <!-- 个人介绍区域 -->
+        <section class="profile" id="about">
+
+            <div class="avatar" onclick="document.getElementById('avatarInput').click()">
+
+    <img id="avatarImage" src="images/avatar.png" alt="我的个人头像">
+
+    <div class="avatar-overlay">
+        点击更换头像
+    </div>
+
+    <input
+        type="file"
+        id="avatarInput"
+        accept="image/*"
+        hidden
+    >
+
+</div>
+            <div class="profile-info">
+                <p class="welcome">WELCOME TO MY WEBSITE!</p>
+
+                <h1>你好，陌生人！</h1>
+
+                <p>
+                    欢迎来到我的小小宇宙。
+                    这里收藏着我的兴趣、日常和各种奇奇怪怪的想法。
+                </p>
+
+                <div class="profile-tags">
+                    <span>Anime</span>
+                    <span>Games</span>
+                    <span>Music</span>
+                    <span>Internet Culture</span>
+                </div>
+            </div>
+
+        <!-- 网站公告 -->
+        <section class="notice">
+            <span>✧ NOTICE ✧</span>
+            <p>欢迎来到我的个人网站！正在慢慢建设中……</p>
+        </section>
+
+        <!-- 兴趣卡片区域 -->
+        <section class="content-section" id="favorites">
+
+            <h2>✦ My Little World</h2>
+
+            <div class="card-container">
+
+                <article class="info-card">
+                    <div class="card-icon">♡</div>
+                    <h3>Anime & Manga</h3>
+                    <p>记录喜欢的动画、漫画和角色。</p>
+                    <a href="#favorites">Explore →</a>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">☆</div>
+                    <h3>Games</h3>
+                    <p>游戏收藏、游玩记录和有趣发现。</p>
+                    <a href="#favorites">Explore →</a>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">♫</div>
+                    <h3>Music</h3>
+                    <p>喜欢的音乐、歌单和声音收藏。</p>
+                    <a href="#favorites">Explore →</a>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">✎</div>
+                    <h3>Daily Blog</h3>
+                    <p>生活碎片、随笔和个人思考。</p>
+                    <a href="blog.html">进入日志专区 →</a>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- 最近动态 -->
+        <section class="content-section" id="blog">
+
+            <h2>✧ Latest Updates</h2>
+
+            <div class="update-box">
+                <p><span>2026.12.03</span> 我的个人网站正式开始建设！</p>
+                <p><span>???</span> 更多有趣的内容正在加载中……</p>
+            </div>
+
+        </section>
+
+        <!-- 图片收藏区域 -->
+        <section class="content-section" id="gallery">
+
+            <h2>♡ My Gallery</h2>
+
+            <div class="gallery-placeholder">
+                <span>✦</span>
+                <p>这里以后会放上我喜欢的图片和收藏。</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>✦ Made with ♡ by Me ✦</p>
+        <p>Welcome to my little corner of the internet.</p>
+    </footer>
+
+<script>
+    // 获取头像图片和文件选择框
+    const avatarInput = document.getElementById("avatarInput");
+    const avatarImage = document.getElementById("avatarImage");
+
+    // 检查元素是否存在
+    if (!avatarInput || !avatarImage) {
+        alert("没有找到头像区域，请检查 HTML 代码！");
+    } else {
+
+        // 网页打开时，读取之前保存的头像
+        const savedAvatar = localStorage.getItem("myAvatar");
+
+        if (savedAvatar) {
+            avatarImage.src = savedAvatar;
+        }
+
+        // 用户选择图片时
+        avatarInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            // 检查文件类型
+            if (!file.type.startsWith("image/")) {
+                alert("请选择图片文件！");
+                return;
+            }
+
+            // 限制图片大小为 2MB
+            if (file.size > 2 * 1024 * 1024) {
+                alert("图片太大了，请选择小于 2MB 的图片！");
+                return;
+            }
+
+            // 读取图片
+            const reader = new FileReader();
+
+            reader.onload = function () {
+                avatarImage.src = reader.result;
+
+                try {
+                    localStorage.setItem("myAvatar", reader.result);
+                } catch (error) {
+                    alert("头像显示成功，但浏览器存储空间不足，无法保存！");
+                }
+            };
+
+            reader.onerror = function () {
+                alert("图片读取失败，请换一张图片试试！");
+            };
+
+            reader.readAsDataURL(file);
+        });
+    }
+</script>
+
+</body>
+</html>
