@@ -1,27 +1,29 @@
+
 name: Publish My Little Universe
 
 on:
   push:
     branches:
       - main
-    paths:
-      - 'content/posts/**'
-      - '.github/workflows/publish.yml'
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Prepare Jekyll posts
+      - name: Prepare blog posts
         run: |
           mkdir -p _posts
           for file in content/posts/*.md; do
@@ -29,12 +31,22 @@ jobs:
             cp "$file" "_posts/$(basename "$file")"
           done
 
-      - name: Commit generated posts
-        run: |
-          if [ -n "$(git status --porcelain _posts)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add _posts
-            git commit -m "Publish blog posts"
-            git push
-          fi
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build Jekyll site
+        uses: actions/jekyll-build-pages@v1
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
