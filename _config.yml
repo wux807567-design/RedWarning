@@ -2,3 +2,9 @@ title: My Little Universe
 description: My personal digital universe
 markdown: kramdown
 permalink: /blog/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
